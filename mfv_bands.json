@@ -1,0 +1,117 @@
+{
+  "_hinweis": "Zahlen der Schwester-Demos mit ihrer Bedingung und dem wörtlichen Zitat aus deren README (der Test tests/test_baender.py prüft das Zitat, wenn der Schwester-Ordner da ist). Eine Zahl hier ist eine Zahl der Schwester-Demo, keine Messung dieser Demo.",
+  "s1_fehler": {
+    "demo": "mittelfeld-sir-demo",
+    "bedingung": "exakt, R0 = 2, I0 = 1, θ = 10 %",
+    "wert": "N = 100: -5,96 %, N = 1.000: -0,22 %, N = 10.000: -0,02 % der Gleichung",
+    "zitat": "N = 100: -5,96 %, N = 300: -0,95 %, N = 1.000: -0,22 %, N = 3.000: -0,07 %, N = 10.000: -0,02 % der Gleichung"
+  },
+  "s1_gipfel": {
+    "demo": "mittelfeld-sir-demo",
+    "bedingung": "N = 1.000, R0 = 2, 40 Ausbruchsläufe, Zufalls-Seed 2026",
+    "wert": "Streuung der Gipfelzeit 1,79 ± 0,20 Genesungsdauern bei I0 = 1",
+    "zitat": "I0 = 1: 1,79 ± 0,20, I0 = 20: 0,56 ± 0,06 Genesungsdauern"
+  },
+  "s1_gipfel_gross": {
+    "demo": "mittelfeld-sir-demo",
+    "bedingung": "N = 10.000, R0 = 2, I0 = 1, 400 Ausbruchsläufe, vorgerechnet",
+    "wert": "Streuung der Gipfelzeit 1,36 ± 0,05 (Grenzwert für ein Anfangsinfiziertes: 1,28)",
+    "zitat": "Streuung der Gipfelzeit 1,36 ± 0,05 (Grenzwert für ein Anfangsinfiziertes: 1,28)"
+  },
+  "s1_hybrid": {
+    "demo": "mittelfeld-sir-demo",
+    "bedingung": "N = 10.000, R0 = 2, I0 = 1, θ = 10 %, 4.000 Läufe, gepaart zur Ereignisliste",
+    "wert": "Hybrid mit K = 50: Streuung der Endgröße nur 6 % der Ereignisliste (bei 0,9 % der Ereignisse)",
+    "zitat": "K = 50: Gipfelzeit -0,024 ± 0,008, Streuung der Endgröße 6 % der Ereignisliste, 0,9 % der Ereignisse"
+  },
+  "s1_leiter": {
+    "demo": "mittelfeld-sir-demo",
+    "bedingung": "N = 10.000, R0 = 2, I0 = 1, 4.000 Läufe",
+    "wert": "Der Verfahrensfehler von Tau-Leaping und Langevin ist von der Größe des Fehlers des Euler-Verfahrens der Gleichung bei demselben Schritt",
+    "zitat": "Der Verfahrensfehler ist von der Größe des Fehlers des Euler-Verfahrens der Gleichung bei demselben Schritt."
+  },
+  "s2_ausbleiben": {
+    "demo": "ausbruch-bleibt-aus-demo",
+    "bedingung": "Dauer exponentiell, N = 10 000, I0 = 1",
+    "wert": "exakt 66,73 % / 50,02 % / 33,34 % für R0 = 1,5 / 2 / 3",
+    "zitat": "exakt 66,73 % / 50,02 % / 33,34 % für R0 = 1,5 / 2 / 3; Grenzwert 1/R0 = 66,67 % / 50,00 % / 33,33 %"
+  },
+  "s2_i0": {
+    "demo": "ausbruch-bleibt-aus-demo",
+    "bedingung": "N = 1000, I0 = 5, R0 = 1,5",
+    "wert": "exakt 14,41 % gegen den Grenzwert 13,17 %",
+    "zitat": "exakt 14,41 % gegen Grenzwert 13,17 %"
+  },
+  "s2_fest": {
+    "demo": "ausbruch-bleibt-aus-demo",
+    "bedingung": "feste Dauer, N → ∞",
+    "wert": "20,32 % (R0 = 2) und 5,95 % (R0 = 3) statt 50,00 % und 33,33 %",
+    "zitat": "20,32 % (R0 = 2) und 5,95 % (R0 = 3) gegen 50,00 % und 33,33 % bei exponentieller Dauer"
+  },
+  "s2_gamma": {
+    "demo": "ausbruch-bleibt-aus-demo",
+    "bedingung": "ungleiche Ansteckungskraft (Gamma), R0 = 3, k = 1, N → ∞",
+    "wert": "52,90 % bei exponentieller Dauer statt der negativ binomialen 33,33 %",
+    "zitat": "exponentielle Dauer 52,90 % (gemischt-geometrisch), feste Dauer 33,33 % (negativ binomial)"
+  },
+  "s3_torus": {
+    "demo": "raum-und-netz-ausbreitung-demo",
+    "bedingung": "4er-Torus, L = 256, T = 0,30, je 100 Realisierungen",
+    "wert": "unbedingte mittlere Endgröße 0,0001 gegen 0,3137 der Gleichung",
+    "zitat": "unbedingte mittlere Endgröße 0,0001; die Gleichung gibt dort 0,3137"
+  },
+  "s3_netze": {
+    "demo": "raum-und-netz-ausbreitung-demo",
+    "bedingung": "N = 1000, je 20 Graphen, Einsatz = T bei Ausbruchswahrscheinlichkeit 0,05",
+    "wert": "der Einsatz des Ausbruchs liegt für reguläre Netze 10,6 %, für G(n,p) 9,6 % unter dem T der Perkolationsformel",
+    "zitat": "regulär −0,0154 (−10,6 %), G(n,p) −0,0123 (−9,6 %)"
+  },
+  "s3_ba": {
+    "demo": "raum-und-netz-ausbreitung-demo",
+    "bedingung": "Barabási-Albert, ⟨k²⟩ 184,3, N = 10.000, Einsatz = T bei Ausbruchswahrscheinlichkeit 0,05",
+    "wert": "Einsatz bei T = 0,0692 gegen 0,0604 der Perkolationsformel (und 0,1283 der Gleichung)",
+    "zitat": "Barabási-Albert ⟨k²⟩ 184,3: 0,0692 / 0,0604 / 0,1283"
+  },
+  "s4_n": {
+    "demo": "paarnaeherung-demo",
+    "bedingung": "zufällig reguläre Netze, vier Zellen mit Formelwert unter 0,45",
+    "wert": "Simulation bei N = 1.000 zwischen 9,4 % und 20,5 % unter der Paarnäherung, bei N = 10.000 höchstens 2,5 % daneben",
+    "zitat": "zwischen 9,4 % und 20,5 % unter der Formel"
+  },
+  "s4_faktor": {
+    "demo": "paarnaeherung-demo",
+    "bedingung": "k = 4, β = 0,3 zwischen den beiden Schwellen",
+    "wert": "die einfache Gleichung 9,1-mal so groß wie die gemessene Endgröße",
+    "zitat": "die einfache Gleichung eine Endgröße voraus, die 9,1-mal so groß ist wie die gemessene"
+  },
+  "s5_grenze": {
+    "demo": "quasizyklen-aussterben-demo",
+    "bedingung": "100 Läufe bis zum Aussterben, exakt, R0 = 2",
+    "wert": "größtes N: 31 bei 1,6·10⁶ Lauf-Schritten, 45 bei 3·10⁷, 59 bei 4,8·10⁸",
+    "zitat": "Größtes N: 31 bei 1,6·10⁶ Lauf-Schritten, 45 bei 3·10⁷, 59 bei 4,8·10⁸"
+  },
+  "s5_dauer": {
+    "demo": "quasizyklen-aussterben-demo",
+    "bedingung": "Räuber-Beute Satz 1, exakt, bis zum ersten Aussterben, Start am aufgerundeten Gleichgewicht",
+    "wert": "E[T] = 27,56 bei Ω = 20, 449,6 bei Ω = 50, 7,30·10⁴ bei Ω = 100",
+    "zitat": "Satz 1: E[T] = 27,56 bei Ω = 20, 449,6 bei Ω = 50, 7,30·10⁴ bei Ω = 100"
+  },
+  "s5_gedaempft": {
+    "demo": "quasizyklen-aussterben-demo",
+    "bedingung": "Gleichung der Räuber-Beute, Satz 1, Ω → ∞",
+    "wert": "gedämpfte Eigenwerte −0,125 ± 0,5995·i (Periode 10,48), keine Dauerschwingung",
+    "zitat": "Gedämpfte Eigenwerte −0,125 ± 0,5995·i (Periode 10,48)"
+  },
+  "s6_genuegt": {
+    "demo": "korrektur-endliches-n-demo",
+    "bedingung": "SIS, Lücke höchstens 5 % von x* (relative Toleranz), ganze N bis 300",
+    "wert": "dauerhaft ab N = 139 / 48 / 19 / 9 / 2 für R0 = 1,5 / 2 / 3 / 5 / 10",
+    "zitat": "SIS, **dauerhaft** ab N = 139 / 48 / 19 / 9 / 2 (R0 = 1,5 / 2 / 3 / 5 / 10, ganze N bis 300)"
+  },
+  "s6_vorzeichen": {
+    "demo": "korrektur-endliches-n-demo",
+    "bedingung": "SIS, ganze N",
+    "wert": "der Mittelwert liegt unter x* ab N = 142 / 44 / 12 / 6 / 4 / 3 / 2 für R0 = 1,1 / 1,2 / 1,5 / 2 / 3 / 5 / 10",
+    "zitat": "der Mittelwert liegt **unter** x* ab N = 142 / 44 / 12 / 6 / 4 / 3 / 2 (R0 = 1,1 / 1,2 / 1,5 / 2 / 3 / 5 / 10)"
+  }
+}
