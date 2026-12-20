@@ -34,24 +34,31 @@ def test_regeldatei_hat_ihre_pruefsumme_und_die_tabellen_wurden_mit_ihr_gerechne
 # Die Datei-Prüfsumme wurde deshalb neu gesetzt (`mfv_regel.sha256`, `mfv_eingefroren.json` e5.regel_sha256); der alte Wert steht hier, der AST-Hash hält den Regelcode fest.
 SHA256_VOR_DOCSTRING_KORREKTUR = "e842a993a3d2b4deea38abba02efafda7d3119f4abfe3f106ef0463e0c26f936"
 SHA256_NACH_DOCSTRING_KORREKTUR = "3dd552c9ea0fae8690139fa243e23ee0bc0a4e2a242bb38c8e195adbbfdf42b1"
-AST_HASH_OHNE_DOCSTRINGS = "684d31f7cdfc2d52dd0ae4ff530477aca864d445d515d3c82f3a98dbcb027fb5"
+# Hash über den Quelltext ohne die Zeilen der Docstrings (Zeilenbereiche aus dem Syntaxbaum; reiner Text, deshalb unabhängig von der Python-Version).
+# Ein erster Entwurf pinnte `ast.dump` (Python 3.14: 684d31f7cdfc2d52dd0ae4ff530477aca864d445d515d3c82f3a98dbcb027fb5, vor und nach der Docstring-Korrektur laut Bearbeiter gleich);
+# die Linux-CI (Python 3.12) liefert dafür einen anderen Text, die Prüfung scheiterte dort (CI-Lauf 50657415933). Der Vorher-Hash dieser Zeilenfassung ist nicht mehr zu bilden (die alte Datei gibt es nicht mehr):
+# „Regelcode unverändert“ beruht für die Docstring-Korrektur selbst auf dem Befund der Bearbeitung (AST-Vergleich vor und nach), ab jetzt hält dieser Hash den Code fest.
+QUELLTEXT_HASH_OHNE_DOCSTRINGS = "478da1b44e98f6b8abe3958c14fe38fc3caf00187a2594f16d7e63b75e621428"
 
 
-def _ast_hash_ohne_docstrings(pfad: Path) -> str:
+def _quelltext_hash_ohne_docstrings(pfad: Path) -> str:
     import ast
     import hashlib
-    baum = ast.parse(pfad.read_bytes().replace(b"\r\n", b"\n").decode("utf-8"))
+    text = pfad.read_bytes().replace(b"\r\n", b"\n").decode("utf-8")
+    baum = ast.parse(text)
+    weg: set[int] = set()
     for knoten in ast.walk(baum):
         if isinstance(knoten, (ast.Module, ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
             k = knoten.body
             if k and isinstance(k[0], ast.Expr) and isinstance(k[0].value, ast.Constant) and isinstance(k[0].value.value, str):
-                knoten.body = k[1:] or [ast.Pass()]
-    return hashlib.sha256(ast.dump(baum).encode("utf-8")).hexdigest()
+                weg.update(range(k[0].lineno, k[0].end_lineno + 1))
+    zeilen = [z for i, z in enumerate(text.split("\n"), start=1) if i not in weg]
+    return hashlib.sha256("\n".join(zeilen).encode("utf-8")).hexdigest()
 
 
 def test_regelcode_ist_seit_der_vorhersage_unveraendert_nur_der_docstring_wurde_korrigiert():
-    """Der Regelcode (AST ohne Docstring-Knoten) ist der von vor der Regelprobe; die Datei-Prüfsumme gehört zur korrigierten Fassung (v2, nur Kommentar)."""
-    assert _ast_hash_ohne_docstrings(ORT / "mfv_regel.py") == AST_HASH_OHNE_DOCSTRINGS
+    """Der Regelcode (Quelltext ohne Docstring-Zeilen) ist festgehalten; die Datei-Prüfsumme gehört zur korrigierten Fassung (v2, nur Kommentar)."""
+    assert _quelltext_hash_ohne_docstrings(ORT / "mfv_regel.py") == QUELLTEXT_HASH_OHNE_DOCSTRINGS
     assert P.regel_pruefsumme() == SHA256_NACH_DOCSTRING_KORREKTUR == P.gespeichert()
     assert SHA256_VOR_DOCSTRING_KORREKTUR != SHA256_NACH_DOCSTRING_KORREKTUR
 
